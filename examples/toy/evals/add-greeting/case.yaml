@@ -1,0 +1,13 @@
+task: Add a greet(name) function that answers "Hello, <name>!".
+start: build
+end: build
+seeds:
+  plan: seeds/plan.md
+checks: [build.tests]
+timeout-seconds: 30
+params:
+  patch:
+    src/greet.js: |
+      export function greet(name) {
+        return `Hello, ${name}!`;
+      }

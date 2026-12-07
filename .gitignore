@@ -1,0 +1,8 @@
+node_modules/
+dist/
+coverage/
+*.tgz
+.env
+.env.*
+# Run details and failed-run evidence hold model transcripts: keep them local.
+.eval-runs/

@@ -1,0 +1,15 @@
+task: Fix the off-by-one bug in sum() so the tests pass.
+start: build
+end: build
+seeds:
+  plan: seeds/plan.md
+checks: [build.tests]
+timeout-seconds: 30
+params:
+  patch:
+    src/sum.js: |
+      export function sum(values) {
+        let total = 0;
+        for (let i = 0; i < values.length; i++) total += values[i];
+        return total;
+      }

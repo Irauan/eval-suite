@@ -1,0 +1,9 @@
+# A toy suite: two cases on a two-stage workflow (plan -> build).
+name: toy
+tolerance: 0
+mode: full
+token-tolerance: 25
+cost-tolerance: 25
+# Files outside the suite folder whose change this suite answers for.
+covers:
+  - examples/toy/adapter.mjs

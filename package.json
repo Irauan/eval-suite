@@ -1,0 +1,57 @@
+{
+  "name": "eval-suite",
+  "version": "0.1.0",
+  "description": "Regression evals for agent workflows: seeded cases, check-based scoring, repeated runs, cost references with a hard stop, and an LLM judge for failed runs.",
+  "license": "MIT",
+  "author": "Irauan Lage",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./claude-code": {
+      "types": "./dist/adapters/claude-code.d.ts",
+      "import": "./dist/adapters/claude-code.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "eval-suite": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "keywords": [
+    "evals",
+    "llm",
+    "agents",
+    "regression",
+    "claude-code",
+    "llm-judge"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "prepublishOnly": "npm run clean && npm run build && npm test"
+  },
+  "dependencies": {
+    "yaml": "^2.8.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.4"
+  }
+}
