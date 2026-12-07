@@ -53,5 +53,13 @@
     "@types/node": "^22.10.0",
     "typescript": "^5.9.3",
     "vitest": "^3.2.4"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Irauan/eval-suite.git"
+  },
+  "homepage": "https://github.com/Irauan/eval-suite#readme",
+  "bugs": {
+    "url": "https://github.com/Irauan/eval-suite/issues"
   }
 }
